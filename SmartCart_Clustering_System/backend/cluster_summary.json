@@ -1,0 +1,80 @@
+{
+  "clusters": [
+    {
+      "cluster": 0,
+      "customers": 905,
+      "percentage": 40.47,
+      "avg_income": 39680.58,
+      "avg_spending": 221.96,
+      "avg_recency": 48.91,
+      "avg_web_visits": 6.31,
+      "avg_web_purchases": 3.15,
+      "avg_store_purchases": 4.14,
+      "avg_catalog_purchases": 0.97,
+      "avg_children": 1.24,
+      "profile_tags": [
+        "Lower spending",
+        "Lower income",
+        "More recent",
+        "Higher web activity"
+      ]
+    },
+    {
+      "cluster": 1,
+      "customers": 534,
+      "percentage": 23.88,
+      "avg_income": 72808.45,
+      "avg_spending": 1236.59,
+      "avg_recency": 49.2,
+      "avg_web_visits": 3.58,
+      "avg_web_purchases": 5.69,
+      "avg_store_purchases": 8.66,
+      "avg_catalog_purchases": 5.5,
+      "avg_children": 0.51,
+      "profile_tags": [
+        "Higher spending",
+        "Higher income",
+        "Less recent",
+        "Lower web activity"
+      ]
+    },
+    {
+      "cluster": 2,
+      "customers": 444,
+      "percentage": 19.86,
+      "avg_income": 36960.14,
+      "avg_spending": 165.7,
+      "avg_recency": 48.32,
+      "avg_web_visits": 6.66,
+      "avg_web_purchases": 2.71,
+      "avg_store_purchases": 3.62,
+      "avg_catalog_purchases": 0.84,
+      "avg_children": 1.27,
+      "profile_tags": [
+        "Lower spending",
+        "Lower income",
+        "More recent",
+        "Higher web activity"
+      ]
+    },
+    {
+      "cluster": 3,
+      "customers": 353,
+      "percentage": 15.79,
+      "avg_income": 70722.68,
+      "avg_spending": 1190.39,
+      "avg_recency": 50.5,
+      "avg_web_visits": 3.73,
+      "avg_web_purchases": 5.79,
+      "avg_store_purchases": 8.43,
+      "avg_catalog_purchases": 5.01,
+      "avg_children": 0.46,
+      "profile_tags": [
+        "Higher spending",
+        "Higher income",
+        "Less recent",
+        "Lower web activity"
+      ]
+    }
+  ]
+}

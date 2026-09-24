@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCart Clustering System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="badge">AI CUSTOMER SEGMENTATION</div>
+      <h1>SmartCart <span>Clustering System</span></h1>
+      <p>Discover customer behaviour groups using PCA + Agglomerative Clustering.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats-grid" id="statsCards">
+      <div class="stat"><b id="totalCustomers">—</b><small>Customers used for training</small></div>
+      <div class="stat"><b id="clusterCount">—</b><small>Customer clusters</small></div>
+      <div class="stat"><b id="pcaVariance">—</b><small>Variance in 3 PCA components</small></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>Cluster a Customer</h2><p>Enter a customer profile using the same raw fields as the SmartCart dataset.</p></div>
+        <button class="secondary" id="sampleBtn">Load Sample</button>
+      </div>
+      <form id="clusterForm">
+        <div class="form-grid">
+          <label>Year of Birth<input name="Year_Birth" type="number" value="1985" required></label>
+          <label>Education<select name="Education"><option>Graduation</option><option>Basic</option><option>2n Cycle</option><option>Master</option><option>PhD</option></select></label>
+          <label>Marital Status<select name="Marital_Status"><option>Married</option><option>Single</option><option>Together</option><option>Divorced</option><option>Widow</option></select></label>
+          <label>Income<input name="Income" type="number" value="65000" required></label>
+          <label>Small Children<input name="Kidhome" type="number" min="0" value="0" required></label>
+          <label>Teenagers<input name="Teenhome" type="number" min="0" value="0" required></label>
+          <label>Customer Date<input name="Dt_Customer" type="text" value="15-01-2013" placeholder="DD-MM-YYYY" required></label>
+          <label>Recency (days)<input name="Recency" type="number" min="0" value="30" required></label>
+          <label>Wine Spending<input name="MntWines" type="number" min="0" value="400" required></label>
+          <label>Fruit Spending<input name="MntFruits" type="number" min="0" value="40" required></label>
+          <label>Meat Spending<input name="MntMeatProducts" type="number" min="0" value="300" required></label>
+          <label>Fish Spending<input name="MntFishProducts" type="number" min="0" value="60" required></label>
+          <label>Sweet Spending<input name="MntSweetProducts" type="number" min="0" value="50" required></label>
+          <label>Gold Spending<input name="MntGoldProds" type="number" min="0" value="100" required></label>
+          <label>Deal Purchases<input name="NumDealsPurchases" type="number" min="0" value="2" required></label>
+          <label>Web Purchases<input name="NumWebPurchases" type="number" min="0" value="6" required></label>
+          <label>Catalog Purchases<input name="NumCatalogPurchases" type="number" min="0" value="4" required></label>
+          <label>Store Purchases<input name="NumStorePurchases" type="number" min="0" value="7" required></label>
+          <label>Web Visits / Month<input name="NumWebVisitsMonth" type="number" min="0" value="5" required></label>
+          <label>Complain<select name="Complain"><option value="0">No</option><option value="1">Yes</option></select></label>
+          <label>Campaign Response<select name="Response"><option value="0">No</option><option value="1">Yes</option></select></label>
+        </div>
+        <button class="primary" type="submit">Find Customer Cluster</button>
+      </form>
+      <div id="error" class="error hidden"></div>
+    </section>
+
+    <section class="result panel hidden" id="result">
+      <div class="result-top">
+        <div><p class="eyebrow">CLUSTER ASSIGNMENT</p><h2>Customer belongs to <span id="clusterNumber">Cluster —</span></h2></div>
+        <div class="cluster-pill" id="clusterPill">Cluster —</div>
+      </div>
+      <div class="result-grid">
+        <div class="result-card"><span>Customers in cluster</span><b id="clusterCustomers">—</b></div>
+        <div class="result-card"><span>Average income</span><b id="avgIncome">—</b></div>
+        <div class="result-card"><span>Average spending</span><b id="avgSpending">—</b></div>
+        <div class="result-card"><span>Average recency</span><b id="avgRecency">—</b></div>
+      </div>
+      <div class="tags" id="profileTags"></div>
+      <p class="method"><b>How assignment works:</b> the notebook trains Agglomerative Clustering on the 3 PCA components. Because sklearn's agglomerative model has no <code>predict()</code> method, this web app assigns a new customer to the nearest learned cluster centroid in PCA space.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Cluster Overview</h2><p>Profiles calculated from the trained dataset.</p></div></div>
+      <div id="clusterTable" class="table-wrap">Loading...</div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">SmartCart Clustering System • HTML/CSS/JS + Flask + Scikit-learn</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
